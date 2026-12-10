@@ -1,35 +1,22 @@
 # Siphiwayinkhosi Mahlalela Portfolio
 
-Cinematic, responsive portfolio for Siphiwayinkhosi Mahlalela, a software
-engineer, web developer, and AI automation builder from Eswatini.
+A React and Vite portfolio for a software engineer in Eswatini. GSAP powers the
+opening type and portrait reveal, which is disabled when reduced motion is
+preferred.
 
-## Stack
-
-- React 19
-- Vite 6
-- Tailwind CSS 4
-- GSAP and ScrollTrigger
-
-## Local Development
+## Local development
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-The local development server runs at `http://localhost:5173`.
+Run `npm run lint` and `npm run build` before publishing. Use
+`npm run preview` to test the production bundle locally.
 
-## Checks
+Project details and contact information live in `src/data/portfolio.js`. The
+WhatsApp CRM illustration in `src/components/CrmPreview.jsx` uses synthetic
+data. Static images, fonts, and the downloadable CV live in `public/`.
 
-```bash
-npm run lint
-npm run build
-```
-
-## Content
-
-Main portfolio content lives in `src/data/portfolio.js`, including contact
-details, project case studies, skills, and experience entries.
-
-Static assets live in `public/images` and the downloadable CV is stored in
-`public/files`.
+The GitHub repository's `main` branch deploys to
+[the live portfolio](https://portfolio-lac-rho-33.vercel.app/) on Vercel.

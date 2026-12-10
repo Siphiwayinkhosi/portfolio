@@ -1,208 +1,128 @@
-import { ArrowUpRightIcon } from "../components/Icons";
-import { profile, projects } from "../data/portfolio";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
-const projectMailto = (project) =>
-  `mailto:${profile.email}?subject=${encodeURIComponent(
-    `Project conversation: ${project.name}`,
-  )}`;
+import CrmPreview from "../components/CrmPreview";
+import { ArrowUpRightIcon, MenuIcon } from "../components/Icons";
+import { asset, featuredProject, projects } from "../data/portfolio";
 
-const formatCount = (count) => String(count).padStart(2, "0");
+function ProjectVisual({ project }) {
+  if (project === featuredProject) return <CrmPreview />;
 
-const ProjectVisual = ({ project }) => {
-  const liveUrl = project.links?.live;
-  const previewImages =
-    project.preview?.images ?? (project.preview?.src ? [project.preview.src] : []);
-  const hasPreview = previewImages.length > 0;
-  const PreviewFrame = liveUrl ? "a" : "div";
-  const previewFrameProps = liveUrl
-    ? {
-        "aria-label": `Open ${project.name} live website`,
-        href: liveUrl,
-        rel: "noreferrer",
-        target: "_blank",
-      }
-    : {
-        "aria-label": `${project.name} preview`,
-        role: "img",
-      };
-
+  const { alt, src, gallery } = project.preview;
   return (
-    <div className={`project-visual project-visual-${project.tone}`}>
-      <div className="visual-grid" />
-      <div className="visual-scan" />
-
-      {hasPreview ? (
-        <PreviewFrame
-          className={`project-preview-link ${liveUrl ? "" : "is-static"} ${
-            previewImages.length > 1 ? "has-gallery" : ""
-          }`}
-          {...previewFrameProps}
-        >
-          {previewImages.length > 1 ? (
-            <div className="project-preview-gallery">
-              {previewImages.map((src, imageIndex) => (
-                <img
-                  alt={`${project.preview.alt} ${imageIndex + 1}`}
-                  key={src}
-                  src={src}
-                />
-              ))}
-            </div>
-          ) : (
-            <img
-              alt={project.preview.alt}
-              className="project-preview-image"
-              src={previewImages[0]}
-            />
-          )}
-          <span className="project-preview-badge">
-            {liveUrl ? "Live preview" : "Internal preview"}
-            <ArrowUpRightIcon size={15} />
-          </span>
-        </PreviewFrame>
-      ) : (
-        <>
-          <div className="visual-orbit visual-orbit-one" />
-          <div className="visual-orbit visual-orbit-two" />
-          <div className="visual-terminal">
-            <span className="terminal-top">
-              <i />
-              <i />
-              <i />
-            </span>
-            <span className="terminal-label">{project.category}</span>
-            <strong>{project.number}</strong>
-            <span className="terminal-code">
-              <i />
-              <i />
-              <i />
-            </span>
-          </div>
-        </>
-      )}
-
-      <span className="visual-coordinate">BUILD / {project.number}</span>
+    <div className="project-image">
+      <img src={asset(src ?? gallery[0].src)} alt={alt ?? gallery[0].alt} loading="lazy" decoding="async" />
     </div>
   );
-};
+}
 
-const Work = () => {
-  const totalProjects = formatCount(projects.length);
-
+function ProjectCard({ project, onOpen }) {
+  const featured = project === featuredProject;
   return (
-    <section className="work-scroll" id="work">
-      <div className="work-stage">
-        <div className="work-stage-grid" />
-        <div className="work-watermark" aria-hidden="true">
-          <span>Project transmission</span>
-          <strong>
-            {projects.map((project, index) => (
-              <i className={index === 0 ? "is-active" : ""} key={project.number}>
-                {project.number}
-              </i>
-            ))}
-          </strong>
-        </div>
-
-        <div className="shell work-stage-shell">
-          <div className="work-heading">
-            <div>
-              <span className="eyebrow">04 / Selected work</span>
-              <h2>Projects built around a problem, not a trend.</h2>
-            </div>
-            <p>
-              A selection of client work, product systems, automation, and
-              technical problem solving.
-            </p>
-          </div>
-
-          <div
-            className="work-progress"
-            style={{ "--project-count": projects.length }}
-            aria-hidden="true"
-          >
-            <span className="work-progress-label">Scroll through the work</span>
-            <div>
-              {projects.map((project, index) => (
-                <i className={index === 0 ? "is-active" : ""} key={project.number}>
-                  <span />
-                </i>
-              ))}
-            </div>
-            <span className="work-progress-count">
-              {projects.map((project, index) => (
-                <i className={index === 0 ? "is-active" : ""} key={project.number}>
-                  {project.number} / {totalProjects}
-                </i>
-              ))}
-            </span>
-          </div>
-
-          <div className="projects-list">
-            {projects.map((project, index) => (
-              <article
-                className={`project-card ${index === 0 ? "is-active" : ""}`}
-                key={project.number}
-                style={{ "--project-index": index }}
-              >
-                <div className="project-case-rail" aria-hidden="true">
-                  <span>{project.number}</span>
-                  <i />
-                  <small>Case file</small>
-                </div>
-                <ProjectVisual project={project} />
-
-                <div className="project-content">
-                  <div className="project-meta">
-                    <span>
-                      {project.number} / {totalProjects}
-                    </span>
-                    <span>{project.status}</span>
-                  </div>
-                  <span className="project-category">{project.category}</span>
-                  <h3>{project.name}</h3>
-                  <p className="project-summary">{project.summary}</p>
-
-                  <div className="project-details">
-                    <div>
-                      <span>Challenge</span>
-                      <p>{project.problem}</p>
-                    </div>
-                    <div>
-                      <span>My contribution</span>
-                      <p>{project.contribution}</p>
-                    </div>
-                  </div>
-
-                  <div className="project-stack">
-                    {project.stack.map((technology) => (
-                      <span key={technology}>{technology}</span>
-                    ))}
-                  </div>
-
-                  <div className="project-footer">
-                    <p>
-                      <span>Business value</span>
-                      {project.value}
-                    </p>
-                    <a
-                      className="case-study-link"
-                      href={project.links?.live ?? projectMailto(project)}
-                      rel={project.links?.live ? "noreferrer" : undefined}
-                      target={project.links?.live ? "_blank" : undefined}
-                    >
-                      {project.links?.live ? "View live site" : "Discuss this project"}
-                      <ArrowUpRightIcon size={17} />
-                    </a>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+    <article className={`project-card tone-${project.tone}${featured ? " project-featured" : ""}`}>
+      <button
+        className="project-artwork"
+        type="button"
+        aria-label={`View ${project.name} case study`}
+        aria-haspopup="dialog"
+        onClick={() => onOpen(project)}
+      >
+        <ProjectVisual project={project} />
+      </button>
+      <div className="project-copy">
+        <p className="eyebrow project-category">{project.category}</p>
+        <h3>{project.name}</h3>
+        <p className="project-summary">{project.summary}</p>
+        <div className="project-actions">
+          <button className="text-link" type="button" aria-haspopup="dialog" onClick={() => onOpen(project)}>
+            Case study <span className="sr-only">for {project.name}</span><ArrowUpRightIcon size={17} />
+          </button>
+          {project.live && (
+            <a className="text-link" href={project.live} target="_blank" rel="noreferrer">
+              Live site <span className="sr-only">for {project.name}</span><ArrowUpRightIcon size={17} />
+            </a>
+          )}
         </div>
       </div>
+    </article>
+  );
+}
+
+function ProjectDetails({ project }) {
+  return (
+    <>
+      <p className="eyebrow">{project.category}</p>
+      <h2 id="case-title">{project.name}</h2>
+      <p className="case-intro">{project.summary}</p>
+      <div className={`case-visual project-artwork tone-${project.tone}`}>
+        <ProjectVisual project={project} />
+      </div>
+      {project === featuredProject && (
+        <p className="case-caption">Dashboard recreated with synthetic data for this case study.</p>
+      )}
+      <dl className="case-details">
+        <div><dt>The brief</dt><dd>{project.problem}</dd></div>
+        <div><dt>What I built</dt><dd>{project.contribution}</dd></div>
+        <div><dt>How it helps</dt><dd>{project.value}</dd></div>
+      </dl>
+      <ul className="project-stack" aria-label="Technologies and disciplines">
+        {project.stack.map((item) => <li key={item}>{item}</li>)}
+      </ul>
+      {project.preview?.gallery && (
+        <div className="case-gallery">
+          {project.preview.gallery.slice(1).map(({ src, alt }) => (
+            <img key={src} src={asset(src)} alt={alt} loading="lazy" decoding="async" />
+          ))}
+        </div>
+      )}
+      {project.live && (
+        <a className="button button-primary" href={project.live} target="_blank" rel="noreferrer">
+          Visit live site <ArrowUpRightIcon size={17} />
+        </a>
+      )}
+    </>
+  );
+}
+
+export default function Work() {
+  const dialog = useRef(null);
+  const [project, setProject] = useState(null);
+
+  function openProject(nextProject) {
+    flushSync(() => setProject(nextProject));
+    dialog.current.showModal();
+    dialog.current.scrollTop = 0;
+  }
+
+  function closeOnBackdrop(event) {
+    if (event.target === event.currentTarget) dialog.current.close();
+  }
+
+  return (
+    <section className="work shell" id="work" aria-labelledby="work-title">
+      <div className="section-heading">
+        <h2 id="work-title">Selected <em>work</em></h2>
+        <p>Client websites, internal software, and automations.</p>
+      </div>
+
+      <ProjectCard project={featuredProject} onOpen={openProject} />
+      <div className="project-grid">
+        {projects.map((item) => <ProjectCard key={item.name} project={item} onOpen={openProject} />)}
+      </div>
+
+      <dialog ref={dialog} className="case-dialog" aria-labelledby="case-title" onClick={closeOnBackdrop}>
+        <div className="case-body">
+          <button
+            className="case-close"
+            aria-label="Close case study"
+            type="button"
+            onClick={() => dialog.current.close()}
+          >
+            <MenuIcon open />
+          </button>
+          {project && <ProjectDetails project={project} />}
+        </div>
+      </dialog>
     </section>
   );
-};
-
-export default Work;
+}
