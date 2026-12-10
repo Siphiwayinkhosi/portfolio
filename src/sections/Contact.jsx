@@ -34,7 +34,7 @@ export default function Contact() {
         </div>
         <footer className="site-footer">
           <div className="footer-identity">
-            <span>© {new Date().getFullYear()} {profile.name} · {profile.location}</span>
+            <span>© {new Date().getFullYear()} {profile.name}</span>
             <span>{profile.role}</span>
           </div>
           <nav className="footer-links" aria-label="Footer navigation">

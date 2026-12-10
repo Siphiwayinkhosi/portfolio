@@ -146,18 +146,9 @@ main:focus { outline: none; }
 
 .hero-copy { min-width: 0; }
 .hero-role {
-  display: flex;
-  gap: 10px;
-  align-items: center;
   color: var(--night-muted);
   font-size: .78rem;
   font-weight: 750;
-}
-.hero-role span {
-  width: 4px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #8e9fd1;
 }
 
 .hero-title {

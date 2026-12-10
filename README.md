@@ -1,6 +1,6 @@
 # Siphiwayinkhosi Mahlalela Portfolio
 
-A React and Vite portfolio for a software engineer in Eswatini. GSAP
+A React and Vite portfolio for a software engineer. GSAP
 ScrollTrigger powers the cinematic hero, section reveals, and the process
 diagram. The work index uses native expandable project references. The
 opening, scroll, and disclosure effects respect the reduced-motion setting.

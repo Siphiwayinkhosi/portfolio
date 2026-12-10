@@ -3,7 +3,6 @@ export const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
 export const profile = {
   name: "Siphiwayinkhosi Mahlalela",
   role: "Software Engineer · Web Developer · AI Automation Builder",
-  location: "Eswatini",
   email: "siphiwayinkhosi.mahlalela9646@gmail.com",
   linkedIn: "https://www.linkedin.com/in/siphiwayinkhosi-mahlalela-4a3539274/",
   github: "https://github.com/Siphiwayinkhosi",

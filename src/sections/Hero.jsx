@@ -76,7 +76,7 @@ export default function Hero() {
       <div className="hero-stage">
         <div className="hero shell">
           <div className="hero-copy">
-            <p className="hero-role">Software engineer <span aria-hidden="true" /> Eswatini</p>
+            <p className="hero-role">Software engineer</p>
             <h1 className="hero-title" id="hero-title">
               <span className="hero-line"><span>Ideas into</span></span>
               <em className="hero-line"><span>working software.</span></em>

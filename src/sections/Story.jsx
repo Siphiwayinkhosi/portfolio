@@ -55,7 +55,7 @@ export default function Story() {
           </div>
           <div className="story-copy">
             <p>
-              I’m a software engineer based in Eswatini. Working on websites and
+              I’m a software engineer. Working on websites and
               internal tools taught me to look at the whole workflow, from how
               someone finds a service to what the team does after an enquiry comes in.
             </p>
