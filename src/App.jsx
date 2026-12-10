@@ -22,13 +22,16 @@ export default function App() {
       const { hash } = window.location;
       if (!hash || hash === "#home" || hash === "#top") {
         const intro = gsap.timeline({
-          defaults: { duration: 0.8, ease: "power3.out", clearProps: "transform,clipPath" },
+          defaults: { duration: 0.76, ease: "power3.out", clearProps: "transform,opacity,clipPath" },
         });
 
         intro
-          .from(".hero-line > span", { yPercent: 105, stagger: 0.12 })
-          .from(".hero-photo", { clipPath: "inset(6% 0 6% 0 round 16px)" }, 0.04)
-          .from(".portrait-type", { marginLeft: "-18%", opacity: 0, clearProps: "marginLeft,opacity" }, 0.17);
+          .from(".hero-line > span", { yPercent: 105, stagger: 0.095 }, 0.03)
+          .from(".hero-portrait-outline", { clipPath: "inset(0 0 22% 30%)", opacity: 0, clearProps: "clipPath,opacity" }, 0.04)
+          .from(".hero-photo", { clipPath: "inset(0 16% 0 0)" }, 0.1)
+          .from(".hero-role, .hero-intro, .hero-actions, .hero-meta", {
+            y: 11, opacity: 0, duration: 0.5, stagger: 0.06,
+          }, 0.19);
       }
 
       animateStory(site.current.querySelector(".story-process"));

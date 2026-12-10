@@ -8,24 +8,13 @@ const steps = ["Idea", "Plan", "Build", "Test", "Ship"];
 function Portrait() {
   return (
     <figure className="hero-figure">
-      <div className="hero-photo">
-        <svg className="portrait-clip-defs" aria-hidden="true">
-          <clipPath id="portrait-subject" clipPathUnits="objectBoundingBox">
-            <path
-              transform="scale(.001234568 .000925926)"
-              d="M261 179 C261 111 275 63 319 33 C359 9 414 16 457 43 C491 66 508 126 508 184 C517 176 524 185 520 211 C517 248 502 280 485 287 L478 358 C488 367 513 373 542 385 C590 400 652 424 671 468 L740 823 L746 1080 H7 L14 833 L71 515 C76 467 87 444 127 428 C176 404 233 388 292 367 L294 326 C270 299 256 269 258 231 Z"
-            />
-          </clipPath>
-        </svg>
-        <div className="portrait-layers">
+      <div className="hero-portrait-set">
+        <span className="hero-portrait-outline" aria-hidden="true" />
+        <div className="hero-photo">
           <img alt={profile.name} fetchPriority="high" height="1080" src={portrait} width="810" />
-          <span className="portrait-type" aria-hidden="true">SIPHIWO</span>
-          <img className="portrait-foreground" alt="" height="1080" src={portrait} width="810" />
         </div>
       </div>
-      <figcaption className="hero-caption">
-        <span className="availability-dot" /> Open to projects and roles
-      </figcaption>
+      <figcaption className="hero-caption">{profile.name}</figcaption>
     </figure>
   );
 }
@@ -87,10 +76,10 @@ export default function Hero() {
       <div className="hero-stage">
         <div className="hero shell">
           <div className="hero-copy">
-            <p className="eyebrow hero-role"><span /> Software engineer based in Eswatini</p>
+            <p className="hero-role">Software engineer <span aria-hidden="true" /> Eswatini</p>
             <h1 className="hero-title" id="hero-title">
-              <span className="hero-line"><span>Siphiwayinkhosi</span></span>
-              <em className="hero-line"><span>Mahlalela.</span></em>
+              <span className="hero-line"><span>Ideas into</span></span>
+              <em className="hero-line"><span>working software.</span></em>
             </h1>
             <p className="hero-intro">
               I build websites, internal tools, and AI automations
@@ -98,13 +87,16 @@ export default function Hero() {
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#work">
-                Explore my work <ArrowDownIcon size={19} />
+                View selected work <ArrowDownIcon size={19} />
               </a>
               <a className="text-link" href="#contact">Get in touch <ArrowUpRightIcon size={16} /></a>
             </div>
-            <div className="hero-links">
-              <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
-              <a href={profile.linkedIn} target="_blank" rel="noreferrer">LinkedIn</a>
+            <div className="hero-meta">
+              <span className="hero-availability"><i /> Open to projects and roles</span>
+              <div className="hero-links">
+                <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
+                <a href={profile.linkedIn} target="_blank" rel="noreferrer">LinkedIn</a>
+              </div>
             </div>
           </div>
           <Portrait />
