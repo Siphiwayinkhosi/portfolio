@@ -1,6 +1,35 @@
 import { ArrowUpRightIcon } from "../components/Icons";
 import { experience, profile, services, skillGroups } from "../data/portfolio";
 
+const process = [
+  { title: "Listen", description: "Find where the work slows down." },
+  { title: "Map", description: "Make the steps and handoffs clear." },
+  { title: "Build", description: "Connect the interface and the logic." },
+  { title: "Refine", description: "Test it against the real workflow." },
+];
+
+function ProcessMap() {
+  return (
+    <div className="story-process">
+      <h3>How I work</h3>
+      <div className="process-visual" aria-hidden="true">
+        <div className="process-orbit">
+          <i className="process-ring process-ring-outer" />
+          <i className="process-ring process-ring-middle" />
+          <i className="process-ring process-ring-inner" />
+          <span>sm.</span>
+        </div>
+        <div className="process-axis"><div className="process-signal" /></div>
+      </div>
+      <ol className="process-steps">
+        {process.map(({ title, description }) => (
+          <li className="process-step" key={title}><strong>{title}</strong><span>{description}</span></li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 export default function Story() {
   return (
     <section className="story" id="story" aria-labelledby="story-title">
@@ -24,6 +53,8 @@ export default function Story() {
             <a className="text-link" href={profile.cv} download>Download my CV <ArrowUpRightIcon size={17} /></a>
           </div>
         </div>
+
+        <ProcessMap />
 
         <div className="practice">
           <div className="experience" id="experience">

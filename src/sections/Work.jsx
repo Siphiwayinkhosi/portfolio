@@ -27,7 +27,7 @@ function ProjectCard({ project, onOpen }) {
         aria-haspopup="dialog"
         onClick={() => onOpen(project)}
       >
-        <ProjectVisual project={project} />
+        <div className="project-motion-frame"><ProjectVisual project={project} /></div>
       </button>
       <div className="project-copy">
         <p className="eyebrow project-category">{project.category}</p>

@@ -1,8 +1,8 @@
 # Siphiwayinkhosi Mahlalela Portfolio
 
-A React and Vite portfolio for a software engineer in Eswatini. GSAP powers the
-opening type and portrait reveal, which is disabled when reduced motion is
-preferred.
+A React and Vite portfolio for a software engineer in Eswatini. GSAP
+ScrollTrigger powers the cinematic hero, project reveals, and the process
+diagram. The opening and scroll effects respect the reduced-motion setting.
 
 ## Local development
 
