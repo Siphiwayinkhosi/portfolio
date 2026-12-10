@@ -1,4 +1,5 @@
-import { ArrowDownIcon } from "../components/Icons";
+import CrmPreview from "../components/CrmPreview";
+import { ArrowDownIcon, ArrowUpRightIcon } from "../components/Icons";
 import { asset, profile } from "../data/portfolio";
 
 const portrait = asset("images/siphiwayinkhosi-mahlalela.jpg");
@@ -46,9 +47,13 @@ function HeroFilm() {
         <div>{steps.map((step) => <span key={step}>{step}</span>)}</div>
       </div>
       <div className="hero-film-outro">
-        <div className="shell">
-          <span>Make the work</span>
-          <em>move better.</em>
+        <div className="shell hero-film-project">
+          <div className="hero-film-project-copy">
+            <p className="eyebrow">Internal software</p>
+            <strong>WhatsApp <em>CRM.</em></strong>
+            <p>A shared inbox that keeps the next step in view.</p>
+          </div>
+          <div className="hero-film-device"><CrmPreview /></div>
         </div>
       </div>
     </div>
@@ -61,20 +66,24 @@ export default function Hero() {
       <div className="hero-stage">
         <div className="hero shell">
           <div className="hero-copy">
-            <p className="eyebrow hero-role"><span /> Software Engineer · Eswatini</p>
+            <p className="eyebrow hero-role"><span /> Software engineer based in Eswatini</p>
             <h1 className="hero-title" id="hero-title">
-              <span className="hero-line"><span>I build for</span></span>
-              <em className="hero-line"><span>the real world.</span></em>
+              <span className="hero-line"><span>Siphiwayinkhosi</span></span>
+              <em className="hero-line"><span>Mahlalela.</span></em>
             </h1>
             <p className="hero-intro">
-              I’m <strong>{profile.name}</strong>. I build websites, internal tools,
-              and automations that make everyday work easier.
+              I build websites, internal tools, and AI automations
+              that make everyday work easier.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#work">
                 Explore my work <ArrowDownIcon size={19} />
               </a>
-              <a className="text-link" href="#contact">Get in touch</a>
+              <a className="text-link" href="#contact">Get in touch <ArrowUpRightIcon size={16} /></a>
+            </div>
+            <div className="hero-links">
+              <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
+              <a href={profile.linkedIn} target="_blank" rel="noreferrer">LinkedIn</a>
             </div>
           </div>
           <Portrait />

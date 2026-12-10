@@ -4,6 +4,7 @@ import gsap from "gsap";
 
 import Navigation from "./components/Navigation";
 import Contact from "./sections/Contact";
+import Capabilities from "./sections/Capabilities";
 import Hero from "./sections/Hero";
 import Story from "./sections/Story";
 import Work from "./sections/Work";
@@ -58,6 +59,7 @@ export default function App() {
         <Hero />
         <Work />
         <Story />
+        <Capabilities />
         <Contact />
       </main>
     </div>

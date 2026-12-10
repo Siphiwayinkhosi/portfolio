@@ -1,5 +1,5 @@
 import { ArrowUpRightIcon } from "../components/Icons";
-import { experience, profile, services, skillGroups } from "../data/portfolio";
+import { profile, storyChapters } from "../data/portfolio";
 
 const process = [
   { title: "Listen", description: "Find where the work slows down." },
@@ -54,27 +54,17 @@ export default function Story() {
           </div>
         </div>
 
-        <ProcessMap />
-
-        <div className="practice">
-          <div className="experience" id="experience">
-            <h3>What I do</h3>
-            <dl>
-              {services.map(({ title, description }) => (
-                <div key={title}><dt>{title}</dt><dd>{description}</dd></div>
-              ))}
-            </dl>
-            <p className="practice-note">{experience[0].context}</p>
-          </div>
-          <div className="skills" id="skills">
-            <h3>Tools I work with</h3>
-            <dl>
-              {skillGroups.map(({ title, tools }) => (
-                <div key={title}><dt>{title}</dt><dd>{tools}</dd></div>
-              ))}
-            </dl>
-          </div>
+        <div className="story-chapters">
+          {storyChapters.map(({ label, title, text }) => (
+            <article key={label}>
+              <p className="eyebrow">{label}</p>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
         </div>
+
+        <ProcessMap />
       </div>
     </section>
   );

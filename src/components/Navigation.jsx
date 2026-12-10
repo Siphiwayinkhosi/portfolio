@@ -12,6 +12,8 @@ export default function Navigation() {
         <nav className="site-nav" aria-label="Main navigation">
           <a href="#work">Work</a>
           <a href="#story">Story</a>
+          <a className="nav-extra" href="#skills">Skills</a>
+          <a className="nav-extra" href="#experience">Experience</a>
           <a href="#contact">Contact</a>
         </nav>
         <a className="header-action" href={profile.cv} download>

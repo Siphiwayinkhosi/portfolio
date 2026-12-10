@@ -6,7 +6,8 @@ gsap.registerPlugin(ScrollTrigger);
 export function animateHero(root) {
   const stage = root.querySelector(".hero-stage");
   const select = gsap.utils.selector(root);
-  const intro = select(".hero");
+  const copy = select(".hero-copy");
+  const portrait = select(".hero-figure");
   const scene = select(".hero-film");
   const mask = select(".hero-film-mask");
   const backdrop = select(".hero-film-full");
@@ -22,7 +23,7 @@ export function animateHero(root) {
       trigger: root,
       pin: stage,
       start: () => stage.offsetHeight > window.innerHeight + 2 ? "bottom bottom" : "top top",
-      end: () => "+=" + Math.round(window.innerHeight * (window.innerWidth > 760 ? 1.9 : 1.45)),
+      end: () => "+=" + Math.round(window.innerHeight * (window.innerWidth > 760 ? 2.28 : 1.66)),
       scrub: 0.5,
       anticipatePin: 1,
       invalidateOnRefresh: true,
@@ -32,26 +33,33 @@ export function animateHero(root) {
   scroll
     .set(scene, { visibility: "visible" }, 0)
     .fromTo(select(".hero-film-progress span"), { scaleX: 0 }, { scaleX: 1, duration: 1 }, 0)
-    .to(select(".portrait-type"), { xPercent: 25, duration: 0.22 }, 0)
-    .to(intro, { yPercent: -6, scale: 0.96, autoAlpha: 0, duration: 0.22 }, 0)
-    .to(select(".hero-scroll-note"), { autoAlpha: 0, duration: 0.1 }, 0)
-    .to(scene, { opacity: 1, duration: 0.15 }, 0.05)
-    .to(mask, { "--mask-size": "235vmax", duration: 0.26, ease: "power1.in" }, 0.16)
-    .to(mask, { "--mask-size": "570vmax", duration: 0.14, ease: "power1.in" }, 0.42)
-    .fromTo(select(".hero-film img"), { scale: 1.16 }, { scale: 1.02, duration: 0.68 }, 0.08)
-    .to(backdrop, { opacity: 1, duration: 0.16 }, 0.46)
-    .to(mask, { opacity: 0, duration: 0.10 }, 0.52)
-    .fromTo(workflow, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.1 }, 0.56)
+    .to(select(".portrait-type"), { xPercent: 28, duration: 0.23 }, 0)
+    .to(copy, { yPercent: -9, autoAlpha: 0, duration: 0.18 }, 0)
+    .to(portrait, { xPercent: () => window.innerWidth > 760 ? -19 : 0, scale: 1.29, duration: 0.25 }, 0)
+    .to(portrait, { autoAlpha: 0, duration: 0.09 }, 0.16)
+    .to(select(".hero-scroll-note"), { autoAlpha: 0, duration: 0.09 }, 0)
+    .to(scene, { opacity: 1, duration: 0.15 }, 0.07)
+    .to(mask, { "--mask-size": "235vmax", duration: 0.24, ease: "power1.in" }, 0.17)
+    .to(mask, { "--mask-size": "570vmax", duration: 0.13, ease: "power1.in" }, 0.41)
+    .fromTo(select(".hero-film img"), { scale: 1.16 }, { scale: 1.02, duration: 0.6 }, 0.08)
+    .to(backdrop, { opacity: 1, duration: 0.14 }, 0.46)
+    .to(mask, { opacity: 0, duration: 0.10 }, 0.51)
+    .fromTo(workflow, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.09 }, 0.55)
     .fromTo(select(".hero-film-workflow span"), { y: 9, opacity: 0.4 }, {
-      y: 0, opacity: 1, duration: 0.05, stagger: 0.014,
-    }, 0.62)
-    .to(workflow, { autoAlpha: 0, y: -17, duration: 0.08 }, 0.76)
+      y: 0, opacity: 1, duration: 0.05, stagger: 0.012,
+    }, 0.6)
+    .to(workflow, { autoAlpha: 0, y: -15, duration: 0.08 }, 0.72)
     .fromTo(outro, { clipPath: "inset(100% 0 0 0)" }, {
-      clipPath: "inset(0% 0 0 0)", duration: 0.2, ease: "power2.inOut",
-    }, 0.8)
-    .fromTo(select(".hero-film-outro :is(span, em)"), { yPercent: 66 }, {
-      yPercent: 0, duration: 0.16, stagger: 0.025, ease: "power2.out",
-    }, 0.82);
+      clipPath: "inset(0% 0 0 0)", duration: 0.18, ease: "power2.inOut",
+    }, 0.69)
+    .fromTo(select(".hero-film-project-copy"), { yPercent: 28, opacity: 0 }, {
+      yPercent: 0, opacity: 1, duration: 0.1, ease: "power2.out",
+    }, 0.78)
+    .fromTo(select(".hero-film-device"), {
+      yPercent: 37, scale: 0.78, rotationX: 22, rotationY: -16, opacity: 0,
+    }, {
+      yPercent: 0, scale: 1, rotationX: 0, rotationY: 0, opacity: 1, duration: 0.19, ease: "power2.out",
+    }, 0.73);
 
   return () => root.classList.remove("is-cinematic");
 }
@@ -59,17 +67,14 @@ export function animateHero(root) {
 export function animateWork(root) {
   const artwork = gsap.utils.toArray(".project-motion-frame", root);
 
-  artwork.forEach((frame, index) => {
-    const direction = index % 2 === 0 ? 1 : -1;
+  artwork.forEach((frame) => {
     gsap.fromTo(frame, {
-      yPercent: 14,
-      scale: 1.065,
-      rotation: direction * 3,
-      clipPath: "inset(21% 0 0 0 round 9px)",
+      yPercent: 11,
+      scale: 1.06,
+      clipPath: "inset(16% 0 0 0 round 9px)",
     }, {
       yPercent: 0,
       scale: 1,
-      rotation: 0,
       clipPath: "inset(0% 0 0 0 round 9px)",
       ease: "power1.out",
       scrollTrigger: {

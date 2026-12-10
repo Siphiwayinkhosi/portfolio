@@ -3,7 +3,7 @@ import { flushSync } from "react-dom";
 
 import CrmPreview from "../components/CrmPreview";
 import { ArrowUpRightIcon, MenuIcon } from "../components/Icons";
-import { asset, featuredProject, projects } from "../data/portfolio";
+import { asset, featuredProject, projectGroups } from "../data/portfolio";
 
 function ProjectVisual({ project }) {
   if (project === featuredProject) return <CrmPreview />;
@@ -18,23 +18,16 @@ function ProjectVisual({ project }) {
 
 function ProjectCard({ project, onOpen }) {
   const featured = project === featuredProject;
+  const Title = featured ? "h3" : "h4";
   return (
-    <article className={`project-card tone-${project.tone}${featured ? " project-featured" : ""}`}>
-      <button
-        className="project-artwork"
-        type="button"
-        aria-label={`View ${project.name} case study`}
-        aria-haspopup="dialog"
-        onClick={() => onOpen(project)}
-      >
-        <div className="project-motion-frame"><ProjectVisual project={project} /></div>
-      </button>
+    <article className={`project-card tone-${project.tone}${featured ? " project-featured" : " project-row"}`}>
       <div className="project-copy">
         <p className="eyebrow project-category">{project.category}</p>
-        <h3>{project.name}</h3>
+        <Title>{project.name}</Title>
         <p className="project-summary">{project.summary}</p>
+        {featured && <p className="project-preview-note">Dashboard preview with sample data</p>}
         <div className="project-actions">
-          <button className="text-link" type="button" aria-haspopup="dialog" onClick={() => onOpen(project)}>
+          <button className={featured ? "button button-primary" : "text-link"} type="button" aria-haspopup="dialog" onClick={() => onOpen(project)}>
             Case study <span className="sr-only">for {project.name}</span><ArrowUpRightIcon size={17} />
           </button>
           {project.live && (
@@ -44,6 +37,15 @@ function ProjectCard({ project, onOpen }) {
           )}
         </div>
       </div>
+      <button
+        className="project-artwork"
+        type="button"
+        aria-label={`View ${project.name} case study`}
+        aria-haspopup="dialog"
+        onClick={() => onOpen(project)}
+      >
+        <div className="project-motion-frame"><ProjectVisual project={project} /></div>
+      </button>
     </article>
   );
 }
@@ -51,7 +53,7 @@ function ProjectCard({ project, onOpen }) {
 function ProjectDetails({ project }) {
   return (
     <>
-      <p className="eyebrow">{project.category}</p>
+      <p className="eyebrow">{project.status}</p>
       <h2 id="case-title">{project.name}</h2>
       <p className="case-intro">{project.summary}</p>
       <div className={`case-visual project-artwork tone-${project.tone}`}>
@@ -102,13 +104,21 @@ export default function Work() {
     <section className="work shell" id="work" aria-labelledby="work-title">
       <div className="section-heading">
         <h2 id="work-title">Selected <em>work</em></h2>
-        <p>Client websites, internal software, and automations.</p>
+        <nav className="work-nav" aria-label="Browse selected work">
+          <a href="#featured-work">Featured</a>
+          {projectGroups.map(({ id, title }) => <a href={`#${id}`} key={id}>{title}</a>)}
+        </nav>
       </div>
 
-      <ProjectCard project={featuredProject} onOpen={openProject} />
-      <div className="project-grid">
-        {projects.map((item) => <ProjectCard key={item.name} project={item} onOpen={openProject} />)}
-      </div>
+      <div id="featured-work"><ProjectCard project={featuredProject} onOpen={openProject} /></div>
+      {projectGroups.map(({ id, title, projects }) => (
+        <section className="work-group" id={id} key={id} aria-labelledby={`${id}-title`}>
+          <h3 className="work-group-title" id={`${id}-title`}>{title}</h3>
+          <div className="work-group-list">
+            {projects.map((item) => <ProjectCard key={item.name} project={item} onOpen={openProject} />)}
+          </div>
+        </section>
+      ))}
 
       <dialog ref={dialog} className="case-dialog" aria-labelledby="case-title" onClick={closeOnBackdrop}>
         <div className="case-body">
