@@ -13,13 +13,17 @@ function ProcessMap() {
     <div className="story-process">
       <h3>How I work</h3>
       <div className="process-visual" aria-hidden="true">
+        <div className="process-grid" />
         <div className="process-orbit">
           <i className="process-ring process-ring-outer" />
           <i className="process-ring process-ring-middle" />
           <i className="process-ring process-ring-inner" />
           <span>sm.</span>
         </div>
-        <div className="process-axis"><div className="process-signal" /></div>
+        <div className="process-axis">
+          <div className="process-signal" />
+          <i className="process-pulse" />
+        </div>
       </div>
       <ol className="process-steps">
         {process.map(({ title, description }) => (

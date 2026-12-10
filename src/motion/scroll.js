@@ -52,39 +52,64 @@ export function animateHero(root) {
     .fromTo(outro, { clipPath: "inset(100% 0 0 0)" }, {
       clipPath: "inset(0% 0 0 0)", duration: 0.18, ease: "power2.inOut",
     }, 0.69)
-    .fromTo(select(".hero-film-project-copy"), { yPercent: 28, opacity: 0 }, {
-      yPercent: 0, opacity: 1, duration: 0.1, ease: "power2.out",
-    }, 0.78)
-    .fromTo(select(".hero-film-device"), {
-      yPercent: 37, scale: 0.78, rotationX: 22, rotationY: -16, opacity: 0,
+    .fromTo(select(".hero-film-finale-copy > *"), { yPercent: 42, opacity: 0 }, {
+      yPercent: 0, opacity: 1, duration: 0.12, stagger: 0.025, ease: "power2.out",
+    }, 0.76)
+    .fromTo(select(".hero-build-bed"), { scale: 0.65, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18 }, 0.73)
+    .fromTo(select(".hero-build-plane"), {
+      xPercent: 26, yPercent: 46, rotationX: 67, rotationY: -26, rotationZ: -42, scale: 0.71, opacity: 0,
     }, {
-      yPercent: 0, scale: 1, rotationX: 0, rotationY: 0, opacity: 1, duration: 0.19, ease: "power2.out",
-    }, 0.73);
+      xPercent: 0, yPercent: (index) => 20 - index * 19, rotationX: 54, rotationY: 0, rotationZ: -29,
+      scale: 1, opacity: 1, duration: 0.125, stagger: 0.025, ease: "power2.out",
+    }, 0.72)
+    .to(select(".hero-build-plane"), {
+      xPercent: (index) => (1 - index) * 7, yPercent: (index) => (1 - index) * 36,
+      rotationX: 48, rotationZ: -27, duration: 0.11, ease: "power2.inOut",
+    }, 0.88)
+    .fromTo(select(".hero-build-bridges"), { scaleY: 0.22, opacity: 0 }, {
+      scaleY: 1, opacity: 0.72, duration: 0.11, ease: "power2.out",
+    }, 0.87)
+    .fromTo(select(".hero-build-scan"), { top: "24%", opacity: 0 }, {
+      top: "77%", opacity: 0.78, duration: 0.105,
+    }, 0.86)
+    .to(select(".hero-build-scan"), { opacity: 0, duration: 0.035 }, 0.965);
 
   return () => root.classList.remove("is-cinematic");
 }
 
-export function animateWork(root) {
-  const artwork = gsap.utils.toArray(".project-motion-frame", root);
+export function animatePortfolioSections(root) {
+  const elements = gsap.utils.toArray(
+    ".work-group, .story-chapters article, .service-card, .skill-group, .experience-row, .collaboration article",
+    root,
+  );
 
-  artwork.forEach((frame) => {
-    gsap.fromTo(frame, {
-      yPercent: 11,
-      scale: 1.06,
-      clipPath: "inset(16% 0 0 0 round 9px)",
-    }, {
-      yPercent: 0,
-      scale: 1,
-      clipPath: "inset(0% 0 0 0 round 9px)",
-      ease: "power1.out",
-      scrollTrigger: {
-        trigger: frame.parentElement,
-        start: "top 97%",
-        end: "top 60%",
-        scrub: 0.55,
-      },
+  elements.forEach((element) => {
+    gsap.from(element, {
+      y: 16,
+      opacity: 0.68,
+      duration: 0.62,
+      ease: "power2.out",
+      clearProps: "transform,opacity",
+      scrollTrigger: { trigger: element, start: "top 94%", once: true },
     });
   });
+
+  const contact = root.querySelector(".contact");
+  gsap.fromTo(contact, { "--contact-light": "10%" }, {
+    "--contact-light": "85%",
+    ease: "none",
+    scrollTrigger: { trigger: contact, start: "top 92%", end: "bottom bottom", scrub: 0.55 },
+  });
+
+  // A disclosure can change the starting position of every reveal below Work.
+  const refresh = gsap.delayedCall(0.15, () => ScrollTrigger.refresh()).pause();
+  const observer = new ResizeObserver(() => refresh.restart(true));
+  observer.observe(root.querySelector("#work"));
+
+  return () => {
+    observer.disconnect();
+    refresh.kill();
+  };
 }
 
 export function animateStory(root) {
@@ -101,13 +126,17 @@ export function animateStory(root) {
   });
 
   timeline
-    .fromTo(select(".process-orbit"), { scale: 0.76 }, { scale: 1, duration: 1 }, 0)
+    .fromTo(select(".process-orbit"), { scale: 0.74, rotationX: -21, rotationY: -36 }, {
+      scale: 1, rotationX: 0, rotationY: 0, duration: 1,
+    }, 0)
+    .fromTo(select(".process-grid"), { scale: 0.8, opacity: 0.35 }, { scale: 1, opacity: 1, duration: 1 }, 0)
     .fromTo(select(".process-signal"), { scaleX: 0 }, { scaleX: 1, duration: 1 }, 0)
+    .fromTo(select(".process-pulse"), { left: "0%", xPercent: 0 }, { left: "100%", xPercent: -100, duration: 1 }, 0)
     .fromTo(select(".process-step"), { y: 19 }, { y: 0, duration: 0.4, stagger: 0.12 }, 0.14);
 
   rings.forEach((ring, index) => {
-    timeline.fromTo(ring, { rotation: 0 }, {
-      rotation: [156, -193, 212][index],
+    timeline.fromTo(ring, { rotationZ: index * 55, rotationY: (index - 1) * 45 }, {
+      rotationZ: [156, -193, 212][index], rotationY: 0,
       duration: 1,
     }, 0);
   });

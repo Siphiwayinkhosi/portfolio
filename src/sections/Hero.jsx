@@ -1,4 +1,3 @@
-import CrmPreview from "../components/CrmPreview";
 import { ArrowDownIcon, ArrowUpRightIcon } from "../components/Icons";
 import { asset, profile } from "../data/portfolio";
 
@@ -31,6 +30,28 @@ function Portrait() {
   );
 }
 
+function BuildLayers() {
+  return (
+    <div className="hero-build-visual">
+      <div className="hero-build-bed" />
+      <div className="hero-build-plane hero-build-plane-base">
+        <i /><i /><i /><i />
+      </div>
+      <div className="hero-build-plane hero-build-plane-flow">
+        <i /><i /><i />
+      </div>
+      <div className="hero-build-plane hero-build-plane-interface">
+        <div className="hero-build-interface-bar"><i /><i /><i /></div>
+        <div className="hero-build-interface-layout"><i /><i /><i /></div>
+      </div>
+      <div className="hero-build-bridges">
+        <i /><i />
+      </div>
+      <div className="hero-build-scan" />
+    </div>
+  );
+}
+
 function HeroFilm() {
   return (
     <div className="hero-film" aria-hidden="true">
@@ -43,17 +64,17 @@ function HeroFilm() {
       <div className="hero-film-edges" />
       <div className="hero-film-progress"><span /></div>
       <div className="hero-film-workflow shell">
-        <strong>From idea to release.</strong>
+        <strong>Behind the build.</strong>
         <div>{steps.map((step) => <span key={step}>{step}</span>)}</div>
       </div>
       <div className="hero-film-outro">
-        <div className="shell hero-film-project">
-          <div className="hero-film-project-copy">
-            <p className="eyebrow">Internal software</p>
-            <strong>WhatsApp <em>CRM.</em></strong>
-            <p>A shared inbox that keeps the next step in view.</p>
+        <div className="shell hero-film-finale">
+          <div className="hero-film-finale-copy">
+            <span>Websites.</span>
+            <span>Systems.</span>
+            <em>Automations.</em>
           </div>
-          <div className="hero-film-device"><CrmPreview /></div>
+          <BuildLayers />
         </div>
       </div>
     </div>

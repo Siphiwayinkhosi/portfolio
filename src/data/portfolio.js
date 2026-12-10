@@ -96,7 +96,7 @@ const projects = [
 
 export const projectGroups = [
   { id: "client-websites", title: "Client websites", projects: projects.slice(0, 2) },
-  { id: "internal-tools", title: "Internal tools and automation", projects: projects.slice(2) },
+  { id: "internal-tools", title: "Internal tools and automation", projects: [featuredProject, ...projects.slice(2)] },
 ];
 
 export const services = [

@@ -8,7 +8,7 @@ import Capabilities from "./sections/Capabilities";
 import Hero from "./sections/Hero";
 import Story from "./sections/Story";
 import Work from "./sections/Work";
-import { animateHero, animateStory, animateWork } from "./motion/scroll";
+import { animateHero, animatePortfolioSections, animateStory } from "./motion/scroll";
 
 gsap.registerPlugin(useGSAP);
 
@@ -31,8 +31,8 @@ export default function App() {
           .from(".portrait-type", { marginLeft: "-18%", opacity: 0, clearProps: "marginLeft,opacity" }, 0.17);
       }
 
-      animateWork(site.current.querySelector("#work"));
       animateStory(site.current.querySelector(".story-process"));
+      return animatePortfolioSections(site.current);
     });
 
     media.add("(prefers-reduced-motion: no-preference) and (min-height: 540px)", () => (
