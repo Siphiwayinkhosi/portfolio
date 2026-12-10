@@ -12,6 +12,7 @@ const footerLinks = [
 export default function Contact() {
   return (
     <section className="contact" id="contact" aria-labelledby="contact-title">
+      <div className="contact-orbits" aria-hidden="true"><i /><i /><i /></div>
       <div className="shell">
         <div className="contact-content">
           <div>

@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import { ArrowUpRightIcon } from "../components/Icons";
 import { profile, storyChapters } from "../data/portfolio";
 
@@ -9,16 +11,20 @@ const process = [
 ];
 
 function ProcessMap() {
+  const [step, setStep] = useState(0);
+
   return (
-    <div className="story-process">
+    <div className="story-process" style={{ "--step-angle": `${step * 90}deg` }}>
       <h3>How I work</h3>
       <div className="process-visual" aria-hidden="true">
         <div className="process-grid" />
         <div className="process-orbit">
-          <i className="process-ring process-ring-outer" />
-          <i className="process-ring process-ring-middle" />
-          <i className="process-ring process-ring-inner" />
-          <span>sm.</span>
+          <div className="process-spin">
+            <i className="process-ring process-ring-outer" />
+            <i className="process-ring process-ring-middle" />
+            <i className="process-ring process-ring-inner" />
+          </div>
+          <span className="process-core"><b key={step}>{process[step].title}</b></span>
         </div>
         <div className="process-axis">
           <div className="process-signal" />
@@ -26,8 +32,12 @@ function ProcessMap() {
         </div>
       </div>
       <ol className="process-steps">
-        {process.map(({ title, description }) => (
-          <li className="process-step" key={title}><strong>{title}</strong><span>{description}</span></li>
+        {process.map(({ title, description }, index) => (
+          <li className="process-step" key={title}>
+            <button type="button" aria-pressed={step === index} onClick={() => setStep(index)}>
+              <strong>{title}</strong><span>{description}</span>
+            </button>
+          </li>
         ))}
       </ol>
     </div>

@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import CrmPreview from "../components/CrmPreview";
 import { ArrowUpRightIcon } from "../components/Icons";
 import { asset, featuredProject, projectGroups } from "../data/portfolio";
@@ -13,7 +15,7 @@ function ProjectVisual({ project }) {
   );
 }
 
-function ProjectReference({ project }) {
+function ProjectReference({ project, onHover, onFocus }) {
   const isCrm = project === featuredProject;
 
   return (
@@ -22,7 +24,15 @@ function ProjectReference({ project }) {
       id={isCrm ? "featured-work" : undefined}
       name="selected-work"
     >
-      <summary className="project-summary">
+      <summary
+        className="project-summary"
+        onPointerEnter={(event) => {
+          if (event.pointerType === "mouse") onHover(project);
+        }}
+        onPointerLeave={() => onHover(null)}
+        onFocus={() => onFocus(project)}
+        onBlur={() => onFocus(null)}
+      >
         <span className="project-name">{project.name}</span>
         <span className="project-category">{project.category}</span>
         <span className="project-toggle" aria-hidden="true" />
@@ -61,7 +71,30 @@ function ProjectReference({ project }) {
   );
 }
 
+function WorkPreview({ project }) {
+  return (
+    <div className="work-preview" aria-hidden="true">
+      <div className="work-preview-window">
+        <div className="work-preview-chrome"><i /><i /><i /></div>
+        {project ? (
+          <div className={`work-preview-media tone-${project.tone}`} key={project.name}>
+            <ProjectVisual project={project} />
+          </div>
+        ) : (
+          <div className="work-preview-idle">
+            <i /><i /><i />
+          </div>
+        )}
+      </div>
+      <p>{project?.name ?? "Project preview"}</p>
+    </div>
+  );
+}
+
 export default function Work() {
+  const [hovered, setHovered] = useState(null);
+  const [focused, setFocused] = useState(null);
+
   return (
     <section className="work shell" id="work" aria-labelledby="work-title">
       <div className="section-heading">
@@ -70,14 +103,20 @@ export default function Work() {
       </div>
 
       <div className="work-index">
-        {projectGroups.map(({ id, title, projects }) => (
-          <section className="work-group" id={id} key={id} aria-labelledby={`${id}-title`}>
-            <h3 className="work-group-title" id={`${id}-title`}>{title}</h3>
-            <div className="work-group-list">
-              {projects.map((project) => <ProjectReference key={project.name} project={project} />)}
-            </div>
-          </section>
-        ))}
+        <span className="work-index-rule" aria-hidden="true" />
+        <WorkPreview project={hovered ?? focused} />
+        <div className="work-groups">
+          {projectGroups.map(({ id, title, projects }) => (
+            <section className="work-group" id={id} key={id} aria-labelledby={`${id}-title`}>
+              <h3 className="work-group-title" id={`${id}-title`}>{title}</h3>
+              <div className="work-group-list">
+                {projects.map((project) => (
+                  <ProjectReference key={project.name} project={project} onHover={setHovered} onFocus={setFocused} />
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
       </div>
     </section>
   );

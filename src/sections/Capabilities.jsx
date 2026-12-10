@@ -9,6 +9,18 @@ function Tags({ items }) {
   );
 }
 
+const serviceVisuals = ["web", "systems", "automation", "search"];
+
+function ServiceVisual({ variant }) {
+  return (
+    <div className={`service-visual service-visual-${variant}`} aria-hidden="true">
+      <div className="service-glyph">
+        <i /><i /><i /><i />
+      </div>
+    </div>
+  );
+}
+
 export default function Capabilities() {
   return (
     <div className="shell capabilities">
@@ -18,8 +30,9 @@ export default function Capabilities() {
           <p>From the first screen to the workflow behind it.</p>
         </div>
         <div className="service-grid">
-          {services.map(({ title, description, tags }) => (
+          {services.map(({ title, description, tags }, index) => (
             <article className="service-card" key={title}>
+              <ServiceVisual variant={serviceVisuals[index]} />
               <h3>{title}</h3>
               <p>{description}</p>
               <Tags items={tags} />
@@ -49,6 +62,7 @@ export default function Capabilities() {
           <a className="text-link" href={profile.cv} download>Download my CV <ArrowUpRightIcon size={17} /></a>
         </div>
         <div className="experience-list">
+          <div className="experience-rail" aria-hidden="true"><span /></div>
           {experience.map(({ period, title, context, description }) => (
             <article className="experience-row" key={title}>
               <p className="eyebrow">{period}</p>

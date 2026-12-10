@@ -18,6 +18,10 @@ export default function App() {
   useGSAP(() => {
     const media = gsap.matchMedia();
 
+    media.add("(prefers-reduced-motion: no-preference) and (min-height: 540px)", () => (
+      animateHero(site.current.querySelector(".hero-scroll"))
+    ));
+
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const { hash } = window.location;
       if (!hash || hash === "#home" || hash === "#top") {
@@ -37,10 +41,6 @@ export default function App() {
       animateStory(site.current.querySelector(".story-process"));
       return animatePortfolioSections(site.current);
     });
-
-    media.add("(prefers-reduced-motion: no-preference) and (min-height: 540px)", () => (
-      animateHero(site.current.querySelector(".hero-scroll"))
-    ));
 
     // React renders fragment targets after the initial document navigation.
     const target = document.getElementById(window.location.hash.slice(1));

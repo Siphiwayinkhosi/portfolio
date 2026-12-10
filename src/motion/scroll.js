@@ -22,6 +22,7 @@ export function animateHero(root) {
       id: "hero-film",
       trigger: root,
       pin: stage,
+      refreshPriority: 1,
       start: () => stage.offsetHeight > window.innerHeight + 2 ? "bottom bottom" : "top top",
       end: () => "+=" + Math.round(window.innerHeight * (window.innerWidth > 760 ? 2.28 : 1.66)),
       scrub: 0.5,
@@ -79,33 +80,76 @@ export function animateHero(root) {
 }
 
 export function animatePortfolioSections(root) {
-  const elements = gsap.utils.toArray(
-    ".work-group, .story-chapters article, .service-card, .skill-group, .experience-row, .collaboration article",
-    root,
-  );
+  const select = gsap.utils.selector(root);
+  const work = root.querySelector("#work");
+  const experience = root.querySelector(".experience-list");
+  const contact = root.querySelector(".contact");
 
-  elements.forEach((element) => {
+  const workEntry = gsap.timeline({
+    scrollTrigger: { trigger: ".work-index", start: "top 92%", end: "top 35%", scrub: 0.45 },
+  });
+  workEntry
+    .fromTo(select(".work-index-rule"), { scaleX: 0 }, { scaleX: 1, duration: 0.52, ease: "power2.out" }, 0)
+    .fromTo(select(".project-summary"), { y: 15, opacity: 0.76 }, {
+      y: 0, opacity: 1, duration: 0.44, stagger: 0.075, ease: "power2.out",
+    }, 0.08);
+
+  gsap.utils.toArray(".story-chapters article, .collaboration article", root).forEach((element) => {
     gsap.from(element, {
-      y: 16,
-      opacity: 0.68,
-      duration: 0.62,
+      y: 20,
+      opacity: 0.73,
+      duration: 0.68,
       ease: "power2.out",
       clearProps: "transform,opacity",
-      scrollTrigger: { trigger: element, start: "top 94%", once: true },
+      scrollTrigger: { trigger: element, start: "top 90%", once: true },
     });
   });
 
-  const contact = root.querySelector(".contact");
-  gsap.fromTo(contact, { "--contact-light": "10%" }, {
-    "--contact-light": "85%",
-    ease: "none",
-    scrollTrigger: { trigger: contact, start: "top 92%", end: "bottom bottom", scrub: 0.55 },
+  select(".service-visual").forEach((visual) => {
+    const parts = visual.querySelectorAll(".service-glyph i");
+    gsap.fromTo(parts, { y: 13, scale: 0.52, opacity: 0.2 }, {
+      y: 0, scale: 1, opacity: 1, duration: 0.53, stagger: 0.11, ease: "power2.out",
+      scrollTrigger: { trigger: visual, start: "top 94%", end: "center 58%", scrub: 0.45 },
+    });
   });
 
-  // A disclosure can change the starting position of every reveal below Work.
+  select(".skill-group").forEach((group) => {
+    const stack = gsap.timeline({
+      scrollTrigger: { trigger: group, start: "top 92%", end: "center 61%", scrub: 0.4 },
+    });
+    stack
+      .fromTo(group, { "--skill-meter": "0%" }, { "--skill-meter": "100%", duration: 0.7 }, 0)
+      .fromTo(group.querySelectorAll(".detail-tags li"), { y: 10, opacity: 0.64 }, {
+        y: 0, opacity: 1, duration: 0.44, stagger: 0.035,
+      }, 0.11);
+  });
+
+  const history = gsap.timeline({
+    scrollTrigger: { trigger: experience, start: "top 88%", end: "bottom 58%", scrub: 0.45 },
+  });
+  history
+    .fromTo(select(".experience-rail span"), { scaleY: 0 }, { scaleY: 1, duration: 1, ease: "none" }, 0)
+    .fromTo(select(".experience-row > div"), { x: 22, opacity: 0.68 }, {
+      x: 0, opacity: 1, duration: 0.34, stagger: 0.23, ease: "power2.out",
+    }, 0.12);
+
+  const closing = gsap.timeline({
+    scrollTrigger: { trigger: contact, start: "top 95%", end: "bottom bottom", scrub: 0.55 },
+  });
+  closing
+    .fromTo(contact, { "--contact-light": "10%" }, { "--contact-light": "85%", duration: 1, ease: "none" }, 0)
+    .fromTo(select(".contact-orbits i"), { scale: 0.66, rotation: -34, opacity: 0.2 }, {
+      scale: 1, rotation: (index) => 38 - index * 15, opacity: 1, duration: 0.66, stagger: 0.1,
+      ease: "power2.out",
+    }, 0)
+    .fromTo(select(".contact h2 em, .contact-info > a"), { y: 18, opacity: 0.72 }, {
+      y: 0, opacity: 1, duration: 0.52, stagger: 0.09, ease: "power2.out",
+    }, 0.13);
+
+  // An expanded project moves every section below the work index.
   const refresh = gsap.delayedCall(0.15, () => ScrollTrigger.refresh()).pause();
   const observer = new ResizeObserver(() => refresh.restart(true));
-  observer.observe(root.querySelector("#work"));
+  observer.observe(work);
 
   return () => {
     observer.disconnect();
@@ -120,25 +164,25 @@ export function animateStory(root) {
     defaults: { ease: "none" },
     scrollTrigger: {
       trigger: root,
-      start: "top 86%",
-      end: "bottom 68%",
+      start: "top 91%",
+      end: "bottom 56%",
       scrub: 0.55,
     },
   });
 
   timeline
-    .fromTo(select(".process-orbit"), { scale: 0.74, rotationX: -21, rotationY: -36 }, {
-      scale: 1, rotationX: 0, rotationY: 0, duration: 1,
+    .fromTo(root, { "--process-sweep": "15%" }, { "--process-sweep": "72%", duration: 1 }, 0)
+    .fromTo(select(".process-orbit"), { scale: 0.62, rotationX: -45, rotationY: -49 }, {
+      scale: 1, rotationX: 0, rotationY: 0, duration: 0.83, ease: "power2.out",
     }, 0)
-    .fromTo(select(".process-grid"), { scale: 0.8, opacity: 0.35 }, { scale: 1, opacity: 1, duration: 1 }, 0)
+    .fromTo(select(".process-grid"), { scale: 0.73, opacity: 0.35 }, { scale: 1, opacity: 1, duration: 0.82 }, 0)
     .fromTo(select(".process-signal"), { scaleX: 0 }, { scaleX: 1, duration: 1 }, 0)
     .fromTo(select(".process-pulse"), { left: "0%", xPercent: 0 }, { left: "100%", xPercent: -100, duration: 1 }, 0)
-    .fromTo(select(".process-step"), { y: 19 }, { y: 0, duration: 0.4, stagger: 0.12 }, 0.14);
+    .fromTo(select(".process-step"), { y: 24 }, { y: 0, duration: 0.4, stagger: 0.1 }, 0.24);
 
   rings.forEach((ring, index) => {
-    timeline.fromTo(ring, { rotationZ: index * 55, rotationY: (index - 1) * 45 }, {
-      rotationZ: [156, -193, 212][index], rotationY: 0,
-      duration: 1,
+    timeline.fromTo(ring, { rotationZ: index * 55, rotationY: (index - 1) * 62 }, {
+      rotationZ: [174, -210, 246][index], rotationY: 0, duration: 1,
     }, 0);
   });
 }
