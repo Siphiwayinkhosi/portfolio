@@ -6,7 +6,6 @@ export const profile = {
   email: "siphiwayinkhosi.mahlalela9646@gmail.com",
   linkedIn: "https://www.linkedin.com/in/siphiwayinkhosi-mahlalela-4a3539274/",
   github: "https://github.com/Siphiwayinkhosi",
-  cv: asset("files/siphiwayinkhosi-mahlalela-cv.pdf"),
   phoneNumbers: [
     { label: "Phone", display: "+268 7847 3557", href: "tel:+26878473557" },
     { label: "Alternate phone", display: "+268 7939 5882", href: "tel:+26879395882" },

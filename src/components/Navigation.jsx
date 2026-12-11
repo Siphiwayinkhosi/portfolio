@@ -1,4 +1,3 @@
-import { ArrowUpRightIcon } from "./Icons";
 import { profile } from "../data/portfolio";
 
 export default function Navigation() {
@@ -16,9 +15,6 @@ export default function Navigation() {
           <a className="nav-extra" href="#experience">Experience</a>
           <a href="#contact">Contact</a>
         </nav>
-        <a className="header-action" href={profile.cv} download>
-          <span className="cv-desktop-label">Download </span>CV <ArrowUpRightIcon size={16} />
-        </a>
       </div>
     </header>
   );

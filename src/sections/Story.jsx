@@ -1,7 +1,6 @@
 import { useState } from "react";
 
-import { ArrowUpRightIcon } from "../components/Icons";
-import { profile, storyChapters } from "../data/portfolio";
+import { storyChapters } from "../data/portfolio";
 
 const process = [
   { title: "Listen", description: "Find where the work slows down." },
@@ -64,7 +63,6 @@ export default function Story() {
               landing page, giving a team one place to handle messages, or automating
               a report they build by hand every week.
             </p>
-            <a className="text-link" href={profile.cv} download>Download my CV <ArrowUpRightIcon size={17} /></a>
           </div>
         </div>
 

@@ -17,7 +17,7 @@ Run `npm run lint` and `npm run build` before publishing. Use
 
 Project details and contact information live in `src/data/portfolio.js`. The
 WhatsApp CRM illustration in `src/components/CrmPreview.jsx` uses synthetic
-data. Static images, fonts, and the downloadable CV live in `public/`.
+data. Static images and fonts live in `public/`.
 
 The GitHub repository's `main` branch deploys to
 [the live portfolio](https://portfolio-lac-rho-33.vercel.app/) on Vercel.

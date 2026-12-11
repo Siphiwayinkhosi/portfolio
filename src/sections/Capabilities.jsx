@@ -1,5 +1,4 @@
-import { ArrowUpRightIcon } from "../components/Icons";
-import { experience, profile, services, skillGroups } from "../data/portfolio";
+import { experience, services, skillGroups } from "../data/portfolio";
 
 function Tags({ items }) {
   return (
@@ -59,7 +58,6 @@ export default function Capabilities() {
       <section className="capability-section" id="experience" aria-labelledby="experience-title">
         <div className="section-heading">
           <h2 id="experience-title">Experience</h2>
-          <a className="text-link" href={profile.cv} download>Download my CV <ArrowUpRightIcon size={17} /></a>
         </div>
         <div className="experience-list">
           <div className="experience-rail" aria-hidden="true"><span /></div>
