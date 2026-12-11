@@ -15,10 +15,7 @@ export default function Contact() {
       <div className="contact-orbits" aria-hidden="true"><i /><i /><i /></div>
       <div className="shell">
         <div className="contact-content">
-          <div>
-            <h2 id="contact-title">Let’s build<br /><em>something useful.</em></h2>
-            <p className="contact-intro">I’m open to software roles, web projects, and automation work.</p>
-          </div>
+          <h2 id="contact-title">Contact</h2>
           <div className="contact-info">
             <a href={`mailto:${profile.email}`} aria-label={`Email me at ${profile.email}`}>
               <span>Email</span><strong>{profile.email}</strong><ArrowUpRightIcon size={17} />

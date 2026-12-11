@@ -1,4 +1,4 @@
-import { ArrowDownIcon, ArrowUpRightIcon } from "../components/Icons";
+import { ArrowDownIcon } from "../components/Icons";
 import { asset, profile } from "../data/portfolio";
 
 const portrait = asset("images/siphiwayinkhosi-mahlalela.jpg");
@@ -89,14 +89,10 @@ export default function Hero() {
               <a className="button button-primary" href="#work">
                 View selected work <ArrowDownIcon size={19} />
               </a>
-              <a className="text-link" href="#contact">Get in touch <ArrowUpRightIcon size={16} /></a>
             </div>
-            <div className="hero-meta">
-              <span className="hero-availability"><i /> Open to projects and roles</span>
-              <div className="hero-links">
-                <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
-                <a href={profile.linkedIn} target="_blank" rel="noreferrer">LinkedIn</a>
-              </div>
+            <div className="hero-links">
+              <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
+              <a href={profile.linkedIn} target="_blank" rel="noreferrer">LinkedIn</a>
             </div>
           </div>
           <Portrait />

@@ -102,8 +102,8 @@ export const services = [
   {
     title: "Websites & Landing Pages",
     description:
-      "Modern, responsive, SEO-aware websites designed to build trust and turn attention into action.",
-    tags: ["Responsive UX", "Performance", "Conversion"],
+      "Responsive websites and landing pages with a focus on performance and technical SEO.",
+    tags: ["Responsive design", "Performance", "Technical SEO"],
   },
   {
     title: "Internal Business Systems",
@@ -211,39 +211,22 @@ export const experience = [
     title: "Software Engineer / Web Developer",
     context: "Independent projects & client work",
     description:
-      "I work across websites, internal tools, SEO, deployment, and full-stack product foundations, adapting the solution to the real business need.",
+      "I build and deploy websites and internal tools, and work on technical SEO.",
   },
   {
     period: "Current focus",
     title: "AI & Automation Builder",
     context: "Applied AI workflows",
     description:
-      "I build practical systems around transcription, summarization, email, MCP connections, and AI-assisted developer workflows.",
+      "I build workflows for transcription, summaries, and email, and connect tools through MCP.",
   },
   {
     period: "Product work",
     title: "Operations & Workflow Design",
     context: "Internal business applications",
     description:
-      "I help shape transaction-heavy flows with attention to permissions, usability, data integrity, and clear operational states.",
+      "I design transaction workflows around permissions, data integrity, usability, and clear status indicators.",
   },
-];
-
-export const recruiterPoints = [
-  "I build and ship software for real projects.",
-  "I understand both code and business goals.",
-  "I can work across frontend, backend, automation, SEO, and deployment.",
-  "I learn fast, debug methodically, and document the work.",
-  "I care about usability, performance, and maintainable structure.",
-];
-
-export const clientServices = [
-  "Business websites",
-  "Landing pages",
-  "Internal dashboards",
-  "AI workflow automation",
-  "Meeting summary systems",
-  "SEO & online visibility",
 ];
 
 export const storyChapters = [

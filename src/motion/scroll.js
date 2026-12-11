@@ -94,7 +94,7 @@ export function animatePortfolioSections(root) {
       y: 0, opacity: 1, duration: 0.44, stagger: 0.075, ease: "power2.out",
     }, 0.08);
 
-  gsap.utils.toArray(".story-chapters article, .collaboration article", root).forEach((element) => {
+  gsap.utils.toArray(".story-chapters article", root).forEach((element) => {
     gsap.from(element, {
       y: 20,
       opacity: 0.73,
@@ -129,7 +129,7 @@ export function animatePortfolioSections(root) {
   });
   history
     .fromTo(select(".experience-rail span"), { scaleY: 0 }, { scaleY: 1, duration: 1, ease: "none" }, 0)
-    .fromTo(select(".experience-row > div"), { x: 22, opacity: 0.68 }, {
+    .fromTo(select(".experience-row > div"), { x: 16, opacity: 0.68 }, {
       x: 0, opacity: 1, duration: 0.34, stagger: 0.23, ease: "power2.out",
     }, 0.12);
 
@@ -142,7 +142,7 @@ export function animatePortfolioSections(root) {
       scale: 1, rotation: (index) => 38 - index * 15, opacity: 1, duration: 0.66, stagger: 0.1,
       ease: "power2.out",
     }, 0)
-    .fromTo(select(".contact h2 em, .contact-info > a"), { y: 18, opacity: 0.72 }, {
+    .fromTo(select(".contact h2, .contact-info > a"), { y: 18, opacity: 0.72 }, {
       y: 0, opacity: 1, duration: 0.52, stagger: 0.09, ease: "power2.out",
     }, 0.13);
 

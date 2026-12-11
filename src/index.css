@@ -162,7 +162,7 @@ main:focus { outline: none; }
 .hero-line { display: block; overflow: hidden; padding: 0 .07em .09em .055em; }
 .hero-line > span { display: block; }
 
-.hero-title em, .section-heading em, .story h2 em, .contact h2 em {
+.hero-title em, .section-heading em, .story h2 em {
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
@@ -180,14 +180,10 @@ main:focus { outline: none; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px 23px; align-items: center; margin-top: 25px; }
 .hero-actions .button-primary { color: #15234d; background: #d8e1ff; }
 .hero-actions .button-primary:hover { background: white; }
-.hero-actions .text-link { color: var(--night-type); text-decoration-color: #8497c4; }
-.hero-actions .text-link:hover { color: var(--night-accent); }
-
-.hero-meta {
+.hero-links {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 7px 23px;
+  gap: 13px;
   width: fit-content;
   margin-top: 26px;
   padding-top: 12px;
@@ -196,9 +192,6 @@ main:focus { outline: none; }
   font-size: .74rem;
   font-weight: 700;
 }
-.hero-availability { display: inline-flex; align-items: center; gap: 8px; }
-.hero-availability i { width: 7px; aspect-ratio: 1; border-radius: 50%; background: #62e0ac; box-shadow: 0 0 0 3px #62e0ac25; }
-.hero-links { display: flex; align-items: center; gap: 13px; }
 .hero-links a:hover { color: white; text-decoration: underline; text-underline-offset: .23em; }
 
 .button {
@@ -885,10 +878,6 @@ main:focus { outline: none; }
 .experience-row { position: relative; display: grid; grid-template-columns: minmax(0, .42fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: 12px 26px; padding-block: clamp(15px, 2.5vw, 31px); border-bottom: 1px solid var(--line); }
 .experience-row h3 { margin: 0 0 3px; }
 .capabilities .experience-row .eyebrow { color: var(--accent); font-size: .72rem; }
-.collaboration { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: clamp(48px, 8.2vw, 112px); }
-.collaboration article { display: flex; flex-direction: column; justify-content: start; padding: clamp(17px, 2.8vw, 37px); background: #e9edfa; border: 1px solid #d8dfee; border-radius: 12px; }
-.collaboration ul:not(.detail-tags) { padding-left: 16px; margin: 0; color: var(--muted); font-size: .91rem; line-height: 1.7; }
-.collaboration .text-link { margin-top: auto; padding-top: 17px; }
 
 .contact {
   --contact-light: 85%;
@@ -913,9 +902,7 @@ main:focus { outline: none; }
   box-shadow: 0 0 14px #a1b8ff;
   content: "";
 }
-.contact-content { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); justify-content: space-between; align-items: end; gap: 29px; padding-block: clamp(58px, 8.7vw, 122px); }
-.contact h2 em { display: inline-block; color: #d6deff; }
-.contact-intro { margin-top: 17px; color: #e3e9ff; font-size: 1rem; line-height: 1.65; }
+.contact-content { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); justify-content: space-between; align-items: center; gap: 29px; padding-block: clamp(58px, 8.7vw, 122px); }
 .contact-info { display: grid; gap: 3px; }
 .contact-info > a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px; padding-block: 9px; border-top: 1px solid #ffffff54; }
 .contact-info > a span { grid-column: 1 / -1; color: #e4e9ff; font-size: .74rem; }
@@ -950,7 +937,7 @@ main:focus { outline: none; }
   .hero-title { font-size: clamp(2.35rem, 10.9vw, 5.4rem); margin-top: 13px; margin-bottom: 12px; }
   .hero-intro { font-size: .94rem; }
   .hero-actions { gap: 9px 15px; margin-top: 17px; }
-  .hero-meta { margin-top: 15px; padding-top: 9px; column-gap: 14px; }
+  .hero-links { margin-top: 15px; padding-top: 9px; }
   .hero-figure { justify-self: start; }
   .hero-photo { aspect-ratio: 1.38; }
   .hero-caption { font-size: .68rem; }
@@ -976,7 +963,7 @@ main:focus { outline: none; }
   .project-summary { grid-template-columns: minmax(0, 1fr) 32px; gap: 4px 9px; }
   .project-category { grid-column: 1; grid-row: 2; }
   .project-toggle { grid-column: 2; grid-row: 1 / span 2; }
-  .story-chapters, .service-grid, .collaboration { grid-template-columns: 1fr; }
+  .story-chapters, .service-grid { grid-template-columns: 1fr; }
   .process-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-footer { flex-direction: column; }
 }

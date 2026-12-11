@@ -1,5 +1,5 @@
 import { ArrowUpRightIcon } from "../components/Icons";
-import { clientServices, experience, profile, recruiterPoints, services, skillGroups } from "../data/portfolio";
+import { experience, profile, services, skillGroups } from "../data/portfolio";
 
 function Tags({ items }) {
   return (
@@ -72,20 +72,6 @@ export default function Capabilities() {
           ))}
         </div>
       </section>
-
-      <div className="collaboration">
-        <article>
-          <h3>For recruiters and teams</h3>
-          <ul>{recruiterPoints.map((point) => <li key={point}>{point}</li>)}</ul>
-          <a className="text-link" href="#contact">Let’s connect <ArrowUpRightIcon size={17} /></a>
-        </article>
-        <article>
-          <h3>For businesses and founders</h3>
-          <p>I can help turn a rough idea, a slow process, or an underperforming website into something ready to use.</p>
-          <Tags items={clientServices} />
-          <a className="text-link" href="#contact">Start a conversation <ArrowUpRightIcon size={17} /></a>
-        </article>
-      </div>
     </div>
   );
 }

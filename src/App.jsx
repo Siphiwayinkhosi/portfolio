@@ -33,7 +33,7 @@ export default function App() {
           .from(".hero-line > span", { yPercent: 105, stagger: 0.095 }, 0.03)
           .from(".hero-portrait-outline", { clipPath: "inset(0 0 22% 30%)", opacity: 0, clearProps: "clipPath,opacity" }, 0.04)
           .from(".hero-photo", { clipPath: "inset(0 16% 0 0)" }, 0.1)
-          .from(".hero-role, .hero-intro, .hero-actions, .hero-meta", {
+          .from(".hero-role, .hero-intro, .hero-actions, .hero-links", {
             y: 11, opacity: 0, duration: 0.5, stagger: 0.06,
           }, 0.19);
       }
