@@ -1,20 +1,23 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+import { createLandscape } from "./landscape";
+
 gsap.registerPlugin(ScrollTrigger);
 
-export function animateHero(root) {
+export function animateHero(root, journey) {
   const stage = root.querySelector(".hero-stage");
   const select = gsap.utils.selector(root);
   const copy = select(".hero-copy");
-  const portrait = select(".hero-figure");
-  const scene = select(".hero-film");
+  const landscape = select(".landscape");
   const mask = select(".hero-film-mask");
   const backdrop = select(".hero-film-full");
   const workflow = select(".hero-film-workflow");
   const outro = select(".hero-film-outro");
 
   root.classList.add("is-cinematic");
+  const lake = createLandscape(stage);
+  const camera = { progress: 0 };
 
   const scroll = gsap.timeline({
     defaults: { ease: "none" },
@@ -24,33 +27,43 @@ export function animateHero(root) {
       pin: stage,
       refreshPriority: 1,
       start: () => stage.offsetHeight > window.innerHeight + 2 ? "bottom bottom" : "top top",
-      end: () => "+=" + Math.round(window.innerHeight * (window.innerWidth > 760 ? 2.28 : 1.66)),
-      scrub: 0.5,
+      end: () => "+=" + Math.round(window.innerHeight * (window.innerWidth > 760 ? 3.15 : 2.48)),
+      scrub: 0.72,
       anticipatePin: 1,
       invalidateOnRefresh: true,
     },
   });
 
   scroll
-    .set(scene, { visibility: "visible" }, 0)
+    .to(camera, {
+      progress: 1, duration: 1,
+      onUpdate: () => {
+        journey.progress = camera.progress;
+        journey.score?.setProgress(camera.progress);
+        lake?.seek(Math.min(1, camera.progress / .38));
+      },
+    }, 0)
     .fromTo(select(".hero-film-progress span"), { scaleX: 0 }, { scaleX: 1, duration: 1 }, 0)
-    .to(copy, { yPercent: -9, autoAlpha: 0, duration: 0.18 }, 0)
-    .to(portrait, { xPercent: () => window.innerWidth > 760 ? -16 : 0, yPercent: -4, scale: 1.21, duration: 0.25 }, 0)
-    .to(select(".hero-portrait-outline"), { x: 22, y: -15, duration: 0.21 }, 0)
-    .to(portrait, { autoAlpha: 0, duration: 0.09 }, 0.16)
-    .to(select(".hero-scroll-note"), { autoAlpha: 0, duration: 0.09 }, 0)
-    .to(scene, { opacity: 1, duration: 0.15 }, 0.07)
-    .to(mask, { "--mask-size": "235vmax", duration: 0.24, ease: "power1.in" }, 0.17)
-    .to(mask, { "--mask-light": 0, duration: 0.27 }, 0.24)
-    .to(mask, { "--mask-size": "570vmax", duration: 0.13, ease: "power1.in" }, 0.41)
-    .fromTo(select(".hero-film img"), { scale: 1.16 }, { scale: 1.02, duration: 0.6 }, 0.08)
-    .to(backdrop, { opacity: 1, duration: 0.14 }, 0.46)
-    .to(mask, { opacity: 0, duration: 0.10 }, 0.51)
-    .fromTo(workflow, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.09 }, 0.55)
-    .fromTo(select(".hero-film-workflow span"), { y: 9, opacity: 0.4 }, {
-      y: 0, opacity: 1, duration: 0.05, stagger: 0.012,
-    }, 0.6)
-    .to(workflow, { autoAlpha: 0, y: -15, duration: 0.08 }, 0.72)
+    .to(select(".hero-foot"), { autoAlpha: 0, duration: .055 }, 0)
+    .to(copy, { yPercent: -10, autoAlpha: 0, duration: .105, ease: "power1.inOut" }, 0)
+    .to(select(".landscape-shade"), { opacity: 0, duration: .105 }, 0)
+    .to(select(".lake-fallback"), { scale: 2.45, duration: .36, ease: "power2.in" }, 0)
+    .to(select(".lake-fallback"), { opacity: 0, duration: .13 }, .23)
+    .to(landscape, { autoAlpha: 0, duration: .065 }, .32)
+    .fromTo(select(".summit"), { scale: 1 }, { scale: 1.26, duration: .42, ease: "power1.in" }, .19)
+    .fromTo(mask, { scale: .47, yPercent: -4 }, { scale: 1, yPercent: -6, duration: .18, ease: "power1.out" }, .21)
+    .to(mask, { yPercent: 0, duration: .14, ease: "power1.inOut" }, .4)
+    .to(mask, { "--mask-size": "225vmax", duration: .13, ease: "power2.in" }, .4)
+    .to(mask, { "--mask-light": 0, duration: .14 }, .43)
+    .to(mask, { "--mask-size": "580vmax", duration: .085, ease: "power1.in" }, .53)
+    .fromTo(select(".hero-film img"), { scale: 1.23 }, { scale: 1.02, duration: .46 }, .27)
+    .to(backdrop, { opacity: 1, duration: .095 }, .545)
+    .to(mask, { opacity: 0, duration: .065 }, .595)
+    .fromTo(workflow, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: .076 }, .60)
+    .fromTo(select(".hero-film-workflow span"), { y: 9, opacity: .4 }, {
+      y: 0, opacity: 1, duration: .035, stagger: .01,
+    }, .636)
+    .to(workflow, { autoAlpha: 0, y: -15, duration: .065 }, .74)
     .fromTo(outro, { clipPath: "inset(100% 0 0 0)" }, {
       clipPath: "inset(0% 0 0 0)", duration: 0.18, ease: "power2.inOut",
     }, 0.69)
@@ -76,7 +89,12 @@ export function animateHero(root) {
     }, 0.86)
     .to(select(".hero-build-scan"), { opacity: 0, duration: 0.035 }, 0.965);
 
-  return () => root.classList.remove("is-cinematic");
+  return () => {
+    lake?.destroy();
+    root.classList.remove("is-cinematic");
+    journey.progress = 0;
+    journey.score?.setProgress(0);
+  };
 }
 
 export function animatePortfolioSections(root) {
@@ -84,6 +102,17 @@ export function animatePortfolioSections(root) {
   const work = root.querySelector("#work");
   const experience = root.querySelector(".experience-list");
   const contact = root.querySelector(".contact");
+
+  // Draw the italic phrase into each headline as the reader moves into it.
+  select(".section-heading h2, .story h2").forEach((heading) => {
+    const title = gsap.timeline({
+      scrollTrigger: { trigger: heading.parentElement, start: "top 99%", end: "top 68%", scrub: .52 },
+    });
+    title.from(heading, { y: 26, opacity: .48, ease: "power2.out" });
+    const accent = heading.querySelector("em");
+    if (accent) title.fromTo(accent, { clipPath: "inset(-20% 101% -20% -8%)" },
+      { clipPath: "inset(-20% -8% -20% -8%)", ease: "power2.out" }, .06);
+  });
 
   const workEntry = gsap.timeline({
     scrollTrigger: { trigger: ".work-index", start: "top 92%", end: "top 35%", scrub: 0.45 },
@@ -137,6 +166,9 @@ export function animatePortfolioSections(root) {
     scrollTrigger: { trigger: contact, start: "top 95%", end: "bottom bottom", scrub: 0.55 },
   });
   closing
+    .fromTo(select(".contact .summit"), { scale: 1.22, yPercent: -8 }, {
+      scale: 1, yPercent: 0, duration: 1, ease: "none",
+    }, 0)
     .fromTo(contact, { "--contact-light": "10%" }, { "--contact-light": "85%", duration: 1, ease: "none" }, 0)
     .fromTo(select(".contact-orbits i"), { scale: 0.66, rotation: -34, opacity: 0.2 }, {
       scale: 1, rotation: (index) => 38 - index * 15, opacity: 1, duration: 0.66, stagger: 0.1,
@@ -178,7 +210,7 @@ export function animateStory(root) {
     .fromTo(select(".process-grid"), { scale: 0.73, opacity: 0.35 }, { scale: 1, opacity: 1, duration: 0.82 }, 0)
     .fromTo(select(".process-signal"), { scaleX: 0 }, { scaleX: 1, duration: 1 }, 0)
     .fromTo(select(".process-pulse"), { left: "0%", xPercent: 0 }, { left: "100%", xPercent: -100, duration: 1 }, 0)
-    .fromTo(select(".process-step"), { y: 24 }, { y: 0, duration: 0.4, stagger: 0.1 }, 0.24);
+    .fromTo(select(".process-step"), { y: 24 }, { y: 0, duration: 0.3, stagger: 0.06 }, 0.18);
 
   rings.forEach((ring, index) => {
     timeline.fromTo(ring, { rotationZ: index * 55, rotationY: (index - 1) * 62 }, {

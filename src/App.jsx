@@ -14,12 +14,13 @@ gsap.registerPlugin(useGSAP);
 
 export default function App() {
   const site = useRef(null);
+  const journey = useRef({ progress: 0, score: null });
 
   useGSAP(() => {
     const media = gsap.matchMedia();
 
     media.add("(prefers-reduced-motion: no-preference) and (min-height: 540px)", () => (
-      animateHero(site.current.querySelector(".hero-scroll"))
+      animateHero(site.current.querySelector(".hero-scroll"), journey.current)
     ));
 
     media.add("(prefers-reduced-motion: no-preference)", () => {
@@ -31,9 +32,7 @@ export default function App() {
 
         intro
           .from(".hero-line > span", { yPercent: 105, stagger: 0.095 }, 0.03)
-          .from(".hero-portrait-outline", { clipPath: "inset(0 0 22% 30%)", opacity: 0, clearProps: "clipPath,opacity" }, 0.04)
-          .from(".hero-photo", { clipPath: "inset(0 16% 0 0)" }, 0.1)
-          .from(".hero-role, .hero-intro, .hero-actions, .hero-links", {
+          .from(".hero-identity, .hero-intro, .hero-actions, .hero-links", {
             y: 11, opacity: 0, duration: 0.5, stagger: 0.06,
           }, 0.19);
       }
@@ -55,9 +54,9 @@ export default function App() {
   }, { scope: site });
 
   return (
-    <div ref={site}>
+    <div ref={site} id="top">
       <a className="skip-link" href="#main">Skip to content</a>
-      <Navigation />
+      <Navigation journey={journey} />
       <main id="main" tabIndex={-1}>
         <Hero />
         <Work />
